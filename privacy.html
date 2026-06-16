@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Arrow Puzzle</title>
+  <meta name="description" content="Arrow Puzzle Privacy Policy. No data collected, no accounts required, just puzzles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Same root variables and base styles as index.html */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #D98E3F;
+      --accent-soft: rgba(217, 142, 63, 0.11);
+      --accent-border: rgba(217, 142, 63, 0.20);
+      --green: #6E8C3E;
+      --bg: #F4EFE4;
+      --surface: #FFFFFF;
+      --surface2: #FCF8F0;
+      --text: #3A322A;
+      --sub: #8A7E6E;
+      --muted: #B0A494;
+      --line: #E8E0D0;
+      --line2: #D9CFBE;
+      --mono: 'Fira Code', monospace;
+      --display: 'Nunito', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(58, 50, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(58, 50, 42, 0.03) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(244, 239, 228, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 30px; height: 30px;
+      background: var(--accent);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg);
+      font-weight: 900;
+      font-size: 13px;
+      transform: rotate(45deg);
+    }
+    .nav-logo-mark span { transform: rotate(-45deg); display: block; }
+
+    .nav-logo-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--sub);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .page-header {
+      position: relative;
+      z-index: 1;
+      padding: 140px 24px 64px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 50%;
+      transform: translateX(-50%);
+      width: 90px; height: 2px;
+      background: var(--accent);
+    }
+
+    .page-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .page-header h1 {
+      font-family: var(--display);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .page-header p {
+      color: var(--sub);
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 0 auto 20px;
+    }
+
+    .date-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line2);
+      border-radius: 4px;
+      padding: 4px 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .content-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 72px 24px 100px;
+    }
+
+    .summary-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 56px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .summary-box .icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .summary-box p { color: var(--text); font-size: 0.91rem; line-height: 1.7; }
+    .summary-box strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px 28px;
+      margin-bottom: 60px;
+    }
+
+    .toc-title {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px 20px;
+    }
+
+    .toc li { counter-increment: toc; }
+
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--sub);
+      text-decoration: none;
+      font-size: 0.83rem;
+      transition: color 0.2s;
+    }
+
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      opacity: 0.65;
+      min-width: 22px;
+    }
+
+    .toc a:hover { color: var(--accent); }
+
+    .policy-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 96px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      padding: 3px 10px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .policy-body {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px 28px;
+      color: var(--sub);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .policy-body p + p { margin-top: 14px; }
+    .policy-body strong { color: var(--text); }
+    .policy-body a { color: var(--accent); text-decoration: none; }
+    .policy-body a:hover { text-decoration: underline; }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 52px 0;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--line);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand-mark {
+      width: 26px; height: 26px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg);
+      font-weight: 900;
+      font-size: 11px;
+      transform: rotate(45deg);
+    }
+    .footer-brand-mark span { transform: rotate(-45deg); display: block; }
+    .footer-brand-name { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+
+    .footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+    .footer-links a { color: var(--sub); text-decoration: none; font-size: 0.83rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { color: var(--muted); font-size: 0.74rem; font-family: var(--mono); }
+
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .page-header { padding: 110px 20px 48px; }
+      .content-wrap { padding: 48px 20px 80px; }
+      .policy-body { padding: 18px 20px; }
+      .toc ol { grid-template-columns: 1fr; }
+      footer { flex-direction: column; padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark"><span>➤</span></div>
+      <span class="nav-logo-text">Arrow Puzzle</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-label">Legal</div>
+    <h1>Privacy Policy</h1>
+    <p>Arrow Puzzle is designed to respect your focus — and your privacy.</p>
+    <span class="date-tag">Last updated: June 2025</span>
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="summary-box">
+      <div class="icon">🔒</div>
+      <p>
+        <strong>THE SHORT VERSION</strong>
+        Arrow Puzzle does not collect, store, or sell your personal information. No account is required. The game is offline-first — your progress is saved locally on your device. Anonymous usage data is collected via Firebase Analytics to improve the experience, but it is aggregated and does not identify you personally.
+      </p>
+    </div>
+
+    <div class="toc">
+      <div class="toc-title">Contents</div>
+      <ol>
+        <li><a href="#s1">Information We Collect</a></li>
+        <li><a href="#s2">How the Game Works</a></li>
+        <li><a href="#s3">Firebase & Analytics</a></li>
+        <li><a href="#s4">Local Storage</a></li>
+        <li><a href="#s5">Third-Party Services</a></li>
+        <li><a href="#s6">Data Deletion</a></li>
+        <li><a href="#s7">Children's Privacy</a></li>
+        <li><a href="#s8">Changes to This Policy</a></li>
+        <li><a href="#s9">Contact Us</a></li>
+      </ol>
+    </div>
+
+    <div class="policy-section" id="s1">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>Information We Collect</h2>
+      </div>
+      <div class="policy-body">
+        <p>Arrow Puzzle does not collect personally identifiable information. We do not ask for your name, email address, phone number, or any information that identifies you as an individual.</p>
+        <p>No account creation or sign-in is required to play the game. You install it and start solving puzzles immediately.</p>
+        <p>The only data we collect is anonymized usage analytics via Firebase (see Section 3). This data is aggregated and cannot be traced back to you.</p>
+      </div>
+    </div>
+
+    <div class="policy-section" id="s2">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>How the Game Works</h2>
+      </div>
+      <div class="policy-body">
+        <p>Arrow Puzzle is a single-player puzzle game. When you tap a tile, it rotates 90° and the game checks if the path is connected. All game logic — including level loading, tile rotation, trail calculation, and win detection — happens entirely on your device.</p>
+        <p>The game's 100 levels are bundled with the app. No internet connection is required for core gameplay.</p>
+        <p>Optional features such as cloud sync (anonymous Firebase Auth) and rewarded ads require an internet connection, but they are never required to play.</p>
+      </div>
+    </div>
+
+    <div class="policy-section" id="s3">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>Firebase &amp; Analytics</h2>
+      </div>
+      <div class="policy-body">
+        <p>Arrow Puzzle uses Firebase (by Google) for the following purposes:</p>
+        <p><strong>Firebase Core</strong> — Required infrastructure for Firebase services.</p>
+        <p><strong>Firebase Analytics</strong> — We collect anonymized, aggregated usage events such as level start, level completion (with stars, time, mistakes), and hint usage. This data helps us understand how the game is played and improve the difficulty curve. You cannot be identified from this data.</p>
+        <p><strong>Firebase Crashlytics</strong> — We use Crashlytics to receive reports of app crashes and errors. This allows us to fix issues quickly and improve stability for all players. Crashlytics data is aggregated and does not include personal identifiers.</p>
+        <p><strong>Firebase Remote Config</strong> — Used to remotely adjust game parameters such as difficulty curve tunables and ad settings without requiring an app update. No personal data is transmitted via Remote Config.</p>
+        <p><strong>Firebase Auth</strong> — Anonymous authentication is used to enable optional cloud progress sync. This provides a stable anonymous user ID that is not linked to any personal information.</p>
+        <p>Firebase's data practices are governed by Google's Privacy Policy. We do not configure Firebase to collect advertising IDs or personally identifiable information.</p>
+      </div>
+    </div>
+
+    <div class="policy-section" id="s4">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>Local Storage</h2>
+      </div>
+      <div class="policy-body">
+        <p>Arrow Puzzle stores the following data locally on your device only:</p>
+        <p><strong>Player Progress</strong> — Your unlocked levels, star ratings for each level, hint balance, current streak, and best scores. Stored in a Hive database on your device.</p>
+        <p><strong>App Preferences</strong> — Your theme preference (Light/Dark/System), sound and haptics settings. Stored using SharedPreferences.</p>
+        <p><strong>Game Session State</strong> — During play, the state of the current level (tile rotations, lives remaining, timer) is held in memory. It is not persisted to disk between sessions.</p>
+        <p>This data is never uploaded to any server unless you explicitly enable optional cloud sync (which uses anonymous Firebase Auth and stores your progress in Firestore as a backup).</p>
+      </div>
+    </div>
+
+    <div class="policy-section" id="s5">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2>Third-Party Services</h2>
+      </div>
+      <div class="policy-body">
+        <p>Arrow Puzzle integrates the following third-party services, all of which operate under strict privacy policies:</p>
+        <p><strong>Google Mobile Ads (AdMob)</strong> — Used for rewarded ads (Free Lives, Extra Hint). These ads are optional and only appear when you explicitly choose to watch them. AdMob may collect device identifiers for ad personalization, but you can opt out of personalized ads via your device settings.</p>
+        <p><strong>Firebase</strong> — As described in Section 3, Firebase services are used for analytics, crash reporting, remote configuration, and optional cloud sync.</p>
+        <p><strong>RevenueCat</strong> — Used to manage in-app purchases (e.g., Remove Ads). RevenueCat receives a non-personally-identifiable purchase token to verify your subscription status. It does not receive your name, email address, or payment details.</p>
+      </div>
+    </div>
+
+    <div class="policy-section" id="s6">
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <h2>Data Deletion</h2>
+      </div>
+      <div class="policy-body">
+        <p>Because all gameplay data is stored locally on your device, you are always in full control of it.</p>
+        <p><strong>To clear your progress:</strong> Uninstall the app. This permanently removes all locally stored data, including your unlocked levels, star ratings, hint balance, and streak history.</p>
+        <p><strong>To clear app preferences:</strong> Go to Android Settings → Apps → Arrow Puzzle → Storage → Clear Data. This erases all preferences and progress.</p>
+        <p><strong>Cloud data:</strong> If you have enabled anonymous cloud sync, your progress is stored in a Firestore document under an anonymous user ID. To request deletion of this data, contact us at the email below. We will remove the document within 48 hours.</p>
+        <p>We do not retain any personal data on our servers beyond the Firestore sync data described above.</p>
+      </div>
+    </div>
+
+    <div class="policy-section" id="s7">
+      <div class="section-head">
+        <span class="section-num">07</span>
+        <h2>Children's Privacy</h2>
+      </div>
+      <div class="policy-body">
+        <p>Arrow Puzzle is not directed at children under the age of 13. We do not knowingly collect personal information from any user, including children. Since no personal data is collected, the game presents no specific privacy risk to younger users.</p>
+      </div>
+    </div>
+
+    <div class="policy-section" id="s8">
+      <div class="section-head">
+        <span class="section-num">08</span>
+        <h2>Changes to This Policy</h2>
+      </div>
+      <div class="policy-body">
+        <p>We may update this Privacy Policy as the game evolves. When we do, we will update the date at the top of this page. We encourage you to review this policy periodically.</p>
+        <p>Continued use of the app after changes are published constitutes your acceptance of the updated policy.</p>
+      </div>
+    </div>
+
+    <div class="policy-section" id="s9">
+      <div class="section-head">
+        <span class="section-num">09</span>
+        <h2>Contact Us</h2>
+      </div>
+      <div class="policy-body">
+        <p>If you have any questions or concerns about this Privacy Policy or how Arrow Puzzle handles your data, please contact us.</p>
+        <p>Email: <a href="mailto:raashidk.official@gmail.com">raashidk.official@gmail.com</a></p>
+        <p>We aim to respond to all privacy-related inquiries within 48 hours.</p>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="summary-box">
+      <div class="icon">🧩</div>
+      <p>Arrow Puzzle is built for focus and respect. Your data stays yours — and the puzzles stay challenging.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="footer-brand-mark"><span>➤</span></div>
+      <span class="footer-brand-name">Arrow Puzzle</span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
+      <li><a href="deletion.html">Data Deletion</a></li>
+      <li><a href="mailto:raashidk.official@gmail.com">Contact</a></li>
+    </ul>
+    <span class="footer-copy">&copy; 2025 Arrow Puzzle. All rights reserved.</span>
+  </footer>
+
+</body>
+</html>
