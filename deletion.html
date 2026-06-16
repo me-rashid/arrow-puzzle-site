@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Deletion – Arrow Puzzle</title>
+  <meta name="description" content="How to delete your data from Arrow Puzzle. You are always in full control." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Same root variables and base styles as privacy.html */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #D98E3F;
+      --accent-soft: rgba(217, 142, 63, 0.11);
+      --accent-border: rgba(217, 142, 63, 0.20);
+      --green: #6E8C3E;
+      --bg: #F4EFE4;
+      --surface: #FFFFFF;
+      --text: #3A322A;
+      --sub: #8A7E6E;
+      --muted: #B0A494;
+      --line: #E8E0D0;
+      --line2: #D9CFBE;
+      --mono: 'Fira Code', monospace;
+      --display: 'Nunito', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(58, 50, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(58, 50, 42, 0.03) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(244, 239, 228, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 30px; height: 30px;
+      background: var(--accent);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg);
+      font-weight: 900;
+      font-size: 13px;
+      transform: rotate(45deg);
+    }
+    .nav-logo-mark span { transform: rotate(-45deg); display: block; }
+
+    .nav-logo-text { font-size: 0.92rem; font-weight: 700; color: var(--text); }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--sub);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .page-header {
+      position: relative;
+      z-index: 1;
+      padding: 140px 24px 64px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 50%;
+      transform: translateX(-50%);
+      width: 90px; height: 2px;
+      background: var(--accent);
+    }
+
+    .page-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .page-header h1 {
+      font-family: var(--display);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .page-header p {
+      color: var(--sub);
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 0 auto 20px;
+    }
+
+    .date-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line2);
+      border-radius: 4px;
+      padding: 4px 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .content-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 72px 24px 100px;
+    }
+
+    .summary-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 56px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .summary-box .icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .summary-box p { color: var(--text); font-size: 0.91rem; line-height: 1.7; }
+    .summary-box strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px 28px;
+      margin-bottom: 60px;
+    }
+
+    .toc-title {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px 20px;
+    }
+
+    .toc li { counter-increment: toc; }
+
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--sub);
+      text-decoration: none;
+      font-size: 0.83rem;
+      transition: color 0.2s;
+    }
+
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      opacity: 0.65;
+      min-width: 22px;
+    }
+
+    .toc a:hover { color: var(--accent); }
+
+    .policy-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 96px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      padding: 3px 10px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .policy-body {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px 28px;
+      color: var(--sub);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .policy-body p + p { margin-top: 14px; }
+    .policy-body strong { color: var(--text); }
+    .policy-body a { color: var(--accent); text-decoration: none; }
+    .policy-body a:hover { text-decoration: underline; }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 52px 0;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--line);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand-mark {
+      width: 26px; height: 26px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg);
+      font-weight: 900;
+      font-size: 11px;
+      transform: rotate(45deg);
+    }
+    .footer-brand-mark span { transform: rotate(-45deg); display: block; }
+    .footer-brand-name { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+
+    .footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+    .footer-links a { color: var(--sub); text-decoration: none; font-size: 0.83rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { color: var(--muted); font-size: 0.74rem; font-family: var(--mono); }
+
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .page-header { padding: 110px 20px 48px; }
+      .content-wrap { padding: 48px 20px 80px; }
+      .policy-body { padding: 18px 20px; }
+      .toc ol { grid-template-columns: 1fr; }
+      footer { flex-direction: column; padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark"><span>➤</span></div>
+      <span class="nav-logo-text">Arrow Puzzle</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="deletion.html">Data Deletion</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-label">User Rights</div>
+    <h1>Data Deletion</h1>
+    <p>How to delete your data from Arrow Puzzle. You are always in full control.</p>
+    <span class="date-tag">Last updated: June 2025</span>
+  </div>
+
+  <div class="content-wrap">
+
+    <div class="summary-box">
+      <div class="icon">🧹</div>
+      <p>
+        <strong>KEY FACT</strong>
+        Arrow Puzzle stores all gameplay progress locally on your device. Uninstalling the app removes all locally stored data. Optional cloud sync (anonymous Firebase Auth) stores your progress in a Firestore document — contact us to delete that.
+      </p>
+    </div>
+
+    <div class="policy-section">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>What Data Arrow Puzzle Stores</h2>
+      </div>
+      <div class="policy-body">
+        <p><strong>On your device (local only):</strong></p>
+        <p><strong>Player Progress</strong> — Unlocked levels, star ratings, hint balance, current streak, longest streak, and total play time. Stored in a Hive database on your device.</p>
+        <p><strong>App Preferences</strong> — Theme preference (Light/Dark/System), sound and haptics settings. Stored using SharedPreferences.</p>
+        <p><strong>Game Session State</strong> — During play, the state of the current level (tile rotations, lives remaining, timer) is held in memory. It is not persisted between sessions.</p>
+        <p><strong>On our server (optional cloud sync):</strong></p>
+        <p><strong>Firestore Document</strong> — If you have used the optional cloud sync feature (anonymous Firebase Auth), your progress is backed up to a Firestore document under an anonymous user ID. This document contains the same fields as your local Player Progress. No personal information is associated with this document.</p>
+        <p>No audio, video, or image files are ever stored by Arrow Puzzle.</p>
+      </div>
+    </div>
+
+    <div class="policy-section">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>Deleting Data From Inside the App</h2>
+      </div>
+      <div class="policy-body">
+        <p>You can clear your progress at any time directly within the app:</p>
+        <p><strong>To reset your progress:</strong></p>
+        <ol style="padding-left: 20px; margin-top: 8px;">
+          <li style="margin-bottom: 8px;">Open the app and go to the <strong style="color:var(--text)">Settings</strong> screen.</li>
+          <li style="margin-bottom: 8px;">Scroll to the bottom of the settings list.</li>
+          <li style="margin-bottom: 8px;">Tap <strong style="color:var(--text)">Reset All Progress</strong>.</li>
+          <li style="margin-bottom: 8px;">Confirm the deletion. This permanently removes your unlocked levels, star ratings, hint balance, and streak history.</li>
+        </ol>
+        <p style="margin-top: 14px;"><strong>To reset only your streak:</strong> The streak resets automatically if you miss a day. There is no manual reset option — it's designed to be earned.</p>
+      </div>
+    </div>
+
+    <div class="policy-section">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>Deleting All Data by Uninstalling</h2>
+      </div>
+      <div class="policy-body">
+        <p>Uninstalling Arrow Puzzle from your device will permanently delete all locally stored data, including your progress, preferences, and settings.</p>
+        <p>However, if you have used optional cloud sync, your Firestore document will remain on our server. To delete that, please follow the instructions in Section 4 below.</p>
+        <ol style="padding-left: 20px; margin-top: 12px;">
+          <li style="margin-bottom: 8px;">Long-press the Arrow Puzzle icon on your home screen or app drawer.</li>
+          <li style="margin-bottom: 8px;">Tap <strong style="color:var(--text)">Uninstall</strong> and confirm.</li>
+          <li style="margin-bottom: 8px;">All local data is permanently erased.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="policy-section">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>Requesting Cloud Data Deletion by Email</h2>
+      </div>
+      <div class="policy-body">
+        <p>If you have used optional cloud sync and wish to delete your Firestore document, please contact us by email. Because we use anonymous authentication, we cannot associate a specific email address with your account. To help us locate your data, please include your anonymous user ID (which you can find in the Settings screen of the app) in your request.</p>
+        <p>If you have already uninstalled the app and don't have your user ID, please provide as much detail as possible — approximate date of last play, level progress, or any other identifying information you remember — so we can attempt to locate and remove your data.</p>
+        <p>We will confirm deletion within 48 hours of receiving your request.</p>
+        <p>Email: <a href="mailto:raashidk.official@gmail.com">raashidk.official@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div class="policy-section">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2>No Account or Personal Data to Delete</h2>
+      </div>
+      <div class="policy-body">
+        <p>Arrow Puzzle requires no account and collects no personal information. There is no user profile, no cloud-synced data (unless you explicitly opted into anonymous cloud sync), and no database entry associated with you personally.</p>
+        <p>The steps above cover all data that Arrow Puzzle stores. There is nothing else to delete.</p>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="summary-box">
+      <div class="icon">📬</div>
+      <div>
+        <strong>NEED HELP?</strong>
+        <p>If you have any concerns or questions about your data, contact us. We respond within 48 hours.</p>
+        <p style="margin-top: 8px;"><a href="mailto:raashidk.official@gmail.com?subject=Arrow%20Puzzle%20Data%20Deletion" style="color: var(--accent); text-decoration: none; font-weight: 700;">raashidk.official@gmail.com</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="footer-brand-mark"><span>➤</span></div>
+      <span class="footer-brand-name">Arrow Puzzle</span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
+      <li><a href="deletion.html">Data Deletion</a></li>
+      <li><a href="mailto:raashidk.official@gmail.com">Contact</a></li>
+    </ul>
+    <span class="footer-copy">&copy; 2025 Arrow Puzzle. All rights reserved.</span>
+  </footer>
+
+</body>
+</html>
